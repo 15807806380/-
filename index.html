@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法院一站式在线解纷平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            background-color: #f5f7fa;
+        }
+        /* 登录页整体放大 */
+        #loginPage {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+        }
+        /* 顶部欢迎栏 */
+        #loginPage .welcome-bar {
+            width: 100%;
+            padding: 40px 20px;
+            background-color: #007bff;
+            text-align: center;
+        }
+        #loginPage .welcome-bar h1 {
+            color: #ffffff;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        #loginPage .welcome-bar p {
+            color: #ffffff;
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        /* 登录表单区域 */
+        #loginPage .login-form {
+            padding: 50px 40px;
+        }
+        #loginPage .login-form h2 {
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+        #loginPage .input-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        #loginPage .input-group label {
+            display: block;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        #loginPage .input-group .icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #007bff;
+            font-size: 24px;
+        }
+        #loginPage .input-group input {
+            width: 100%;
+            padding: 20px 20px 20px 65px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 18px;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        #loginPage .input-group input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+        }
+        #loginPage .input-group input::placeholder {
+            color: #999;
+        }
+        /* 登录按钮 */
+        #loginPage .login-btn {
+            width: 100%;
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 20px 0;
+            border-radius: 10px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #loginPage .login-btn:hover {
+            background-color: #0056b3;
+        }
+        /* 查询页样式 */
+        #queryPage {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        #queryPage .header {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+        #queryPage .search-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        #queryPage .search-box h3 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        #queryPage .input-group {
+            margin-bottom: 25px;
+        }
+        #queryPage .input-group label {
+            display: block;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        #queryPage .input-group input,
+        #queryPage .input-group select {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 19px;
+            transition: all 0.3s ease;
+        }
+        #queryPage .input-group input:focus,
+        #queryPage .input-group select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+        }
+        #queryPage .btn-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        #queryPage .btn-group button {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #queryPage #searchBtn {
+            background: #007bff;
+            color: white;
+        }
+        #queryPage #searchBtn:hover {
+            background: #0056b3;
+        }
+        #queryPage #logoutBtn {
+            background: #6c757d;
+            color: white;
+        }
+        #queryPage #logoutBtn:hover {
+            background: #5a6268;
+        }
+        #queryPage #result {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            min-height: 250px;
+            color: #333;
+            line-height: 2.2;
+        }
+        #queryPage .case-item {
+            padding: 30px;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            background: #f8f9fa;
+            transition: transform 0.2s ease;
+        }
+        #queryPage .case-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        #queryPage .case-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        #queryPage .case-item h4 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        #queryPage .progress-bar {
+            height: 14px;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        #queryPage .progress-bar .progress {
+            height: 100%;
+            background: #28a745;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="loginPage">
+        <!-- 顶部欢迎栏 -->
+        <div class="welcome-bar">
+            <h1>欢迎登录</h1>
+            <p>法院一站式在线解纷平台</p >
+        </div>
+        <!-- 登录表单 -->
+        <div class="login-form">
+            <h2>当事人/代理人登录</h2>
+            <div class="input-group">
+                <label for="name">姓名</label>
+                <span class="icon">👤</span>
+                <input type="text" id="name" placeholder="请输入您的姓名">
+            </div>
+            <div class="input-group">
+                <label for="idCard">身份证号</label>
+                <span class="icon">🆔</span>
+                <input type="text" id="idCard" placeholder="请输入15或18位身份证号">
+            </div>
+            <button class="login-btn" onclick="submitLogin()">登录</button>
+        </div>
+    </div>
+
+    <!-- 查询页面 -->
+    <div id="queryPage">
+        <div class="header">案件查询与进度跟踪</div>
+        <div class="search-box">
+            <h3>案件查询</h3>
+            <div class="input-group">
+                <label for="caseNo">案件编号</label>
+                <input type="text" id="caseNo" placeholder="请输入案件编号（如A123456）">
+            </div>
+            <div class="input-group">
+                <label for="caseStatus">案件状态</label>
+                <select id="caseStatus">
+                    <option value="">全部状态</option>
+                    <option value="已受理">已受理</option>
+                    <option value="调解中">调解中</option>
+                    <option value="已结案">已结案</option>
+                    <option value="已撤诉">已撤诉</option>
+                </select>
+            </div>
+            <div class="btn-group">
+                <button id="searchBtn" onclick="searchCases()">查询案件</button>
+                <button id="logoutBtn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+        <div id="result">请输入查询条件并点击查询</div>
+    </div>
+
+    <script>
+        // 案件数据
+        const caseData = [
+            {
+                "caseNo": "NF2024001",
+                "caseName": "商铺租赁纠纷",
+                "parties": ["张三", "李四"],
+                "status": "调解中",
+                "progress": 20,
+                "handler": "李调解员",
+                "progressSteps": [
+                    {"step": "案件受理", "date": "2024-01-10", "status": "已完成"},
+                    {"step": "首次调解", "date": "2024-01-15", "status": "进行中"}
+                ]
+            },
+            {
+                "caseNo": "A123456",
+                "caseName": "商铺租赁纠纷",
+                "parties": ["凡凡"],
+                "status": "调解中",
+                "progress": 15,
+                "handler": "韦调解员",
+                "progressSteps": [
+                    {"step": "案件受理", "date": "2024-01-10", "status": "已完成"},
+                    {"step": "首次调解", "date": "2024-01-15", "status": "进行中"}
+                ]
+            },
+            {
+                "caseNo": "B123456",
+                "caseName": "商铺租赁纠纷",
+                "parties": ["偏偏"],
+                "status": "调解中",
+                "progress": 19,
+                "handler": "韦调解员",
+                "progressSteps": [
+                    {"step": "案件受理", "date": "2024-01-10", "status": "已完成"},
+                    {"step": "首次调解", "date": "2024-01-15", "status": "进行中"}
+                ]
+            }
+        ];
+
+        // 登录逻辑
+        function submitLogin() {
+            const inputName = document.getElementById('name').value.trim();
+            const inputIdCard = document.getElementById('idCard').value.trim();
+
+            if (!inputName) {
+                alert('请输入您的姓名');
+                return;
+            }
+            if (!/(^\d{18}$)|(^\d{17}(\d|X|x)$)|(^\d{15}$)/.test(inputIdCard)) {
+                alert('请输入正确的身份证号');
+                return;
+            }
+
+            const isMatch = caseData.some(item => 
+                item.parties.some(party => party === inputName)
+            );
+            if (!isMatch) {
+                alert('您的姓名未匹配到相关案件，请确认后重试');
+                return;
+            }
+
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('queryPage').style.display = 'block';
+        }
+
+        // 查询案件
+        function searchCases() {
+            const caseNo = document.getElementById('caseNo').value.trim();
+            const status = document.getElementById('caseStatus').value;
+            const result = document.getElementById('result');
+            
+            const filtered = caseData.filter(item => 
+                (caseNo === '' || item.caseNo.includes(caseNo)) && 
+                (status === '' || item.status === status)
+            );
+            
+            if (filtered.length === 0) {
+                result.innerHTML = '<p style="color: #dc3545; text-align: center; font-size: 20px;">❌ 未找到匹配的案件</p >';
+                return;
+            }
+            
+            let html = `<p style="color: #28a745; margin-bottom: 30px; font-size: 20px;">✅ 找到 ${filtered.length} 个案件</p >`;
+            filtered.forEach(item => {
+                html += `
+                    <div class="case-item">
+                        <h4>案件编号：${item.caseNo} | ${item.caseName}</h4>
+                        <p><strong>当事人：</strong>${item.parties.join(' vs ')}</p >
+                        <p><strong>当前状态：</strong>${item.status}</p >
+                        <p><strong>经办人：</strong>${item.handler}</p >
+                        <div class="progress-bar"><div class="progress" style="width: ${item.progress}%"></div></div>
+                        <p><strong>进度：</strong>${item.progress}%</p >
+                        <div style="margin-top: 20px;">
+                            <strong>进度详情：</strong>
+                            <ul style="margin: 15px 0 0 30px; font-size: 18px; color: #666;">
+                                ${item.progressSteps.map(step => `<li>${step.step} - ${step.status} ${step.date ? `(${step.date})` : ''}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            });
+            result.innerHTML = html;
+        }
+
+        // 退出登录
+        function logout() {
+            document.getElementById('queryPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('name').value = '';
+            document.getElementById('idCard').value = '';
+        }
+    </script>
+</body>
+</html>
